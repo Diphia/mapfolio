@@ -611,6 +611,106 @@ final class ArchiveTests: XCTestCase {
         XCTAssertTrue(app.textFields["calibration.saveSheet.titleField"].waitForExistence(timeout: 5))
     }
 
+    func testFocusHiddenMapAutoEnablesLayer() throws {
+        let libraryButton = app.navigationBars.buttons["archive.library"]
+        let map = app.maps.firstMatch
+
+        XCTAssertTrue(libraryButton.waitForExistence(timeout: 5))
+        XCTAssertTrue(map.waitForExistence(timeout: 5))
+        libraryButton.tap()
+
+        XCTAssertTrue(app.staticTexts["1 / 4 Active"].waitForExistence(timeout: 5))
+        let parisGridCard = app.buttons["archive.library.grid.paris1811"]
+        XCTAssertTrue(parisGridCard.waitForExistence(timeout: 3))
+        parisGridCard.tap()
+
+        let hidden = app.buttons["archive.library.paris1811.display.hidden"]
+        let translucent = app.buttons["archive.library.paris1811.opacity.translucent"]
+        let focusButton = app.buttons["archive.library.paris1811.focus"]
+
+        XCTAssertTrue(hidden.waitForExistence(timeout: 3))
+        XCTAssertTrue(hidden.isSelected, "Paris 1811 should default to Hidden.")
+        XCTAssertTrue(focusButton.exists)
+
+        // Tapping View Map Sheet on a hidden map must auto-enable it before dismissing and focusing.
+        focusButton.tap()
+        XCTAssertTrue(focusButton.waitForNonExistence(timeout: 3))
+        XCTAssertNotNil(
+            waitForLongitude(of: map, timeout: 6, matching: { abs($0 - 2.344) < 0.05 }),
+            "Focusing hidden Paris 1811 must move map camera to Paris."
+        )
+
+        XCTAssertTrue(libraryButton.waitForExistence(timeout: 5))
+        libraryButton.tap()
+        XCTAssertTrue(app.staticTexts["2 / 4 Active"].waitForExistence(timeout: 5))
+
+        XCTAssertTrue(parisGridCard.waitForExistence(timeout: 3))
+        parisGridCard.tap()
+        XCTAssertTrue(hidden.waitForExistence(timeout: 3))
+        XCTAssertFalse(hidden.isSelected, "Paris 1811 must no longer be Hidden after tapping View Map Sheet.")
+        XCTAssertTrue(translucent.isSelected, "Auto-enabled Paris 1811 should become active at its remembered mode.")
+    }
+
+    func testCalibrationCancelShowsDiscardAlertAfterAddingPin() throws {
+        app.terminate()
+        app.launchArguments = ["-UITestingResetLibrary", "-UITestingEnableSampleImport"]
+        app.launch()
+
+        let libraryButton = app.navigationBars.buttons["archive.library"]
+        XCTAssertTrue(libraryButton.waitForExistence(timeout: 5))
+        libraryButton.tap()
+
+        let importButton = app.buttons["archive.library.import"]
+        XCTAssertTrue(importButton.waitForExistence(timeout: 5))
+        importButton.tap()
+
+        let nextPinsButton = app.buttons["calibration.nextPins"]
+        XCTAssertTrue(nextPinsButton.waitForExistence(timeout: 5))
+        nextPinsButton.tap()
+
+        let addPinButton = app.buttons["calibration.addPin"]
+        XCTAssertTrue(addPinButton.waitForExistence(timeout: 3))
+        addPinButton.tap()
+
+        let lockSource = app.buttons["calibration.lockSource"]
+        XCTAssertTrue(lockSource.waitForExistence(timeout: 3))
+        XCTAssertTrue(lockSource.isEnabled)
+        lockSource.tap()
+
+        let canvas = app.maps.firstMatch
+        XCTAssertTrue(canvas.waitForExistence(timeout: 5))
+        let matchTarget = app.buttons["calibration.matchTarget"]
+        XCTAssertTrue(matchTarget.waitForExistence(timeout: 3))
+        panMap(canvas, from: CGVector(dx: 0.50, dy: 0.50), to: CGVector(dx: 0.53, dy: 0.51))
+        matchTarget.tap()
+
+        let pinOneDelete = app.buttons["calibration.pin.1.delete"]
+        XCTAssertTrue(pinOneDelete.waitForExistence(timeout: 3))
+
+        let cancelButton = app.buttons["calibration.cancel"]
+        XCTAssertTrue(cancelButton.exists)
+        cancelButton.tap()
+
+        let discardAlert = app.alerts.firstMatch
+        XCTAssertTrue(discardAlert.waitForExistence(timeout: 3))
+        let keepEditingButton = discardAlert.buttons["Keep Editing"]
+        let discardButton = discardAlert.buttons["Discard"]
+        XCTAssertTrue(keepEditingButton.exists)
+        XCTAssertTrue(discardButton.exists)
+
+        // Keeping edits returns to calibration with the placed pin intact.
+        keepEditingButton.tap()
+        XCTAssertTrue(discardAlert.waitForNonExistence(timeout: 3))
+        XCTAssertTrue(pinOneDelete.exists)
+
+        // Confirming Discard dismisses calibration and returns to the library overview.
+        cancelButton.tap()
+        XCTAssertTrue(discardAlert.waitForExistence(timeout: 3))
+        discardButton.tap()
+        XCTAssertTrue(cancelButton.waitForNonExistence(timeout: 3))
+        XCTAssertTrue(importButton.waitForExistence(timeout: 5))
+    }
+
     private func panMap(_ map: XCUIElement, from start: CGVector, to end: CGVector) {
         let startCoordinate = map.coordinate(withNormalizedOffset: start)
         let endCoordinate = map.coordinate(withNormalizedOffset: end)

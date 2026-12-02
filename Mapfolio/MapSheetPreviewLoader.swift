@@ -1,4 +1,5 @@
 import CoreGraphics
+import CryptoKit
 import Foundation
 import ImageIO
 import SQLite3
@@ -8,7 +9,7 @@ final class MapSheetPreviewLoader: @unchecked Sendable {
     static let shared = MapSheetPreviewLoader()
 
     private let cache = NSCache<NSString, UIImage>()
-    private let queue = DispatchQueue(label: "cc.monism.antiquemaps.sheetPreview", qos: .userInitiated)
+    private let queue = DispatchQueue(label: "cc.monism.mapfolio.sheetPreview", qos: .userInitiated)
 
     private init() {
         cache.countLimit = 24
@@ -21,7 +22,12 @@ final class MapSheetPreviewLoader: @unchecked Sendable {
 
     func invalidatePreview(for map: HistoricalMapArchive) {
         guard let url = map.bundleURL else { return }
-        cache.removeObject(forKey: cacheKey(url: url, zoom: map.previewZoom, deskew: map.previewDeskewDegrees))
+        let key = cacheKey(url: url, zoom: map.previewZoom, deskew: map.previewDeskewDegrees)
+        cache.removeObject(forKey: key)
+        let diskURL = Self.diskCacheURL(for: key as String)
+        queue.async {
+            try? FileManager.default.removeItem(at: diskURL)
+        }
     }
 
     func loadPreview(for map: HistoricalMapArchive) async -> UIImage? {
@@ -32,6 +38,8 @@ final class MapSheetPreviewLoader: @unchecked Sendable {
         }
 
         let directPreviewURL = map.previewImageURL
+        let bundledPreviewURL = Bundle.main.url(forResource: "\(map.id)-preview", withExtension: "jpg")
+        let diskCacheURL = Self.diskCacheURL(for: key as String)
         let preferredZoom = map.previewZoom
         let deskew = map.previewDeskewDegrees
 
@@ -45,14 +53,30 @@ final class MapSheetPreviewLoader: @unchecked Sendable {
                     continuation.resume(returning: cached)
                     return
                 }
+
                 let rendered: UIImage?
                 if let directPreviewURL,
                    let data = try? Data(contentsOf: directPreviewURL),
                    let image = UIImage(data: data) {
                     rendered = image
+                } else if let bundledPreviewURL,
+                          let data = try? Data(contentsOf: bundledPreviewURL),
+                          let image = UIImage(data: data) {
+                    rendered = image
+                } else if let diskData = try? Data(contentsOf: diskCacheURL),
+                          let image = UIImage(data: diskData) {
+                    rendered = image
+                } else if let fallback = Self.renderSheet(
+                    archiveURL: url,
+                    preferredZoom: preferredZoom,
+                    deskewDegrees: deskew
+                ) {
+                    Self.writeDiskCache(image: fallback, to: diskCacheURL)
+                    rendered = fallback
                 } else {
-                    rendered = Self.renderSheet(archiveURL: url, preferredZoom: preferredZoom, deskewDegrees: deskew)
+                    rendered = nil
                 }
+
                 if let rendered {
                     self.cache.setObject(rendered, forKey: key)
                 }
@@ -63,6 +87,27 @@ final class MapSheetPreviewLoader: @unchecked Sendable {
 
     private func cacheKey(url: URL, zoom: Int, deskew: Double) -> NSString {
         "\(url.path)#z\(zoom)#d\(Int((deskew * 10).rounded()))" as NSString
+    }
+
+    private static var diskCacheDirectory: URL {
+        let caches = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first
+            ?? FileManager.default.temporaryDirectory
+        return caches
+            .appendingPathComponent("cc.monism.mapfolio", isDirectory: true)
+            .appendingPathComponent("SheetPreviews", isDirectory: true)
+    }
+
+    private static func diskCacheURL(for key: String) -> URL {
+        let digest = SHA256.hash(data: Data(key.utf8))
+        let hex = digest.map { String(format: "%02x", $0) }.joined()
+        return diskCacheDirectory.appendingPathComponent("\(hex).jpg")
+    }
+
+    private static func writeDiskCache(image: UIImage, to url: URL) {
+        guard let data = image.jpegData(compressionQuality: 0.86) else { return }
+        let dir = url.deletingLastPathComponent()
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        try? data.write(to: url, options: .atomic)
     }
 
     private static func renderSheet(archiveURL: URL, preferredZoom: Int, deskewDegrees: Double) -> UIImage? {

@@ -87,7 +87,7 @@ def build(source: Path, output: Path, profile: str) -> None:
                                 if alpha.min() == 255:
                                     image.convert("RGB").save(buffer, format="JPEG", quality=85, subsampling=1)
                                 else:
-                                    image.save(buffer, format="PNG", optimize=True)
+                                    image.save(buffer, format="WEBP", quality=82, method=4)
                                 db.execute("INSERT INTO tiles VALUES (?, ?, ?, ?)", (zoom, x, y, buffer.getvalue()))
                             count += 1
                 if not count:

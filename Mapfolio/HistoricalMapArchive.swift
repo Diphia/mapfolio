@@ -1,5 +1,7 @@
+import CoreGraphics
 import Foundation
 import MapKit
+import UIKit
 
 enum HistoricalLayerOpacity: String, Codable, CaseIterable, Identifiable {
     case translucent
@@ -16,8 +18,8 @@ enum HistoricalLayerOpacity: String, Codable, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .translucent: "Translucent"
-        case .opaque: "Opaque"
+        case .translucent: String(localized: "Translucent")
+        case .opaque: String(localized: "Opaque")
         }
     }
 
@@ -28,9 +30,9 @@ enum HistoricalLayerOpacity: String, Codable, CaseIterable, Identifiable {
     var accessibilityHint: String {
         switch self {
         case .translucent:
-            "Overlays this historical map at 50% opacity for comparison with the modern basemap"
+            String(localized: "Overlays this historical map at 50% opacity for comparison with the modern basemap")
         case .opaque:
-            "Overlays this historical map at full opacity"
+            String(localized: "Overlays this historical map at full opacity")
         }
     }
 }
@@ -44,9 +46,9 @@ enum HistoricalLayerDisplayMode: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .hidden: "Hidden"
-        case .translucent: "Translucent"
-        case .opaque: "Opaque"
+        case .hidden: String(localized: "Hidden")
+        case .translucent: String(localized: "Translucent")
+        case .opaque: String(localized: "Opaque")
         }
     }
 
@@ -64,11 +66,11 @@ enum HistoricalLayerDisplayMode: String, CaseIterable, Identifiable {
     var accessibilityHint: String {
         switch self {
         case .hidden:
-            "Hides this historical map layer and shows only the modern basemap"
+            String(localized: "Hides this historical map layer and shows only the modern basemap")
         case .translucent:
-            "Enables this historical map at 50% opacity for comparison with the modern basemap"
+            String(localized: "Enables this historical map at 50% opacity for comparison with the modern basemap")
         case .opaque:
-            "Enables this historical map at full opacity"
+            String(localized: "Enables this historical map at full opacity")
         }
     }
 }
@@ -91,11 +93,13 @@ struct HistoricalMapLayerConfig: Equatable, Identifiable {
     let archiveURL: URL
     let bounds: MKMapRect
     let opacity: Double
+    var offsetMapPoints: CGPoint = .zero
 
     static func == (lhs: HistoricalMapLayerConfig, rhs: HistoricalMapLayerConfig) -> Bool {
         lhs.id == rhs.id &&
         lhs.archiveURL == rhs.archiveURL &&
         lhs.opacity == rhs.opacity &&
+        lhs.offsetMapPoints == rhs.offsetMapPoints &&
         MKMapRectEqualToRect(lhs.bounds, rhs.bounds)
     }
 }
@@ -132,7 +136,21 @@ struct HistoricalMapArchive: Identifiable, Hashable {
     }
 
     static func == (lhs: HistoricalMapArchive, rhs: HistoricalMapArchive) -> Bool {
-        lhs.id == rhs.id
+        lhs.id == rhs.id &&
+        lhs.title == rhs.title &&
+        lhs.yearLabel == rhs.yearLabel &&
+        lhs.yearNumber == rhs.yearNumber &&
+        lhs.displayTitle == rhs.displayTitle &&
+        lhs.layerTitle == rhs.layerTitle &&
+        lhs.regionLabel == rhs.regionLabel &&
+        lhs.sourceShort == rhs.sourceShort &&
+        lhs.sourceCompact == rhs.sourceCompact &&
+        lhs.sourceAttribution == rhs.sourceAttribution &&
+        lhs.fileURL == rhs.fileURL &&
+        lhs.previewImageURL == rhs.previewImageURL &&
+        lhs.isUserImported == rhs.isUserImported &&
+        lhs.controlPointCount == rhs.controlPointCount &&
+        MKMapRectEqualToRect(lhs.bounds, rhs.bounds)
     }
 
     func hash(into hasher: inout Hasher) {
@@ -271,15 +289,22 @@ enum MapLibraryOverviewLayout: String, Codable, CaseIterable, Identifiable {
 
 @MainActor
 final class HistoricalMapLibraryStore: ObservableObject {
-    static let storageKey = "cc.monism.antiquemaps.libraryStates.v1"
-    static let selectedMapStorageKey = "cc.monism.antiquemaps.selectedMapID.v1"
-    static let overviewLayoutStorageKey = "cc.monism.antiquemaps.overviewLayout.v1"
+    static let storageKey = "cc.monism.mapfolio.libraryStates.v1"
+    static let selectedMapStorageKey = "cc.monism.mapfolio.selectedMapID.v1"
+    static let overviewLayoutStorageKey = "cc.monism.mapfolio.overviewLayout.v1"
+    static let layerOrderStorageKey = "cc.monism.mapfolio.layerOrder.v1"
+
+    private static let legacyStorageKey = "cc.monism.antiquemaps.libraryStates.v1"
+    private static let legacySelectedMapStorageKey = "cc.monism.antiquemaps.selectedMapID.v1"
+    private static let legacyOverviewLayoutStorageKey = "cc.monism.antiquemaps.overviewLayout.v1"
+
     static let resetLaunchArgument = "-UITestingResetLibrary"
     static let emptyCatalogLaunchArgument = "-UITestingEmptyCatalog"
 
     @Published private(set) var catalog: [HistoricalMapArchive]
     @Published private(set) var selectedMapID: String?
     @Published private(set) var overviewLayout: MapLibraryOverviewLayout
+    @Published private(set) var layerStateFingerprint: Int = 0
     @Published private var statesByID: [String: HistoricalMapLayerState]
 
     private let defaults: UserDefaults
@@ -298,15 +323,23 @@ final class HistoricalMapLibraryStore: ObservableObject {
             defaults.removeObject(forKey: Self.storageKey)
             defaults.removeObject(forKey: Self.selectedMapStorageKey)
             defaults.removeObject(forKey: Self.overviewLayoutStorageKey)
+            defaults.removeObject(forKey: Self.layerOrderStorageKey)
+            defaults.removeObject(forKey: Self.legacyStorageKey)
+            defaults.removeObject(forKey: Self.legacySelectedMapStorageKey)
+            defaults.removeObject(forKey: Self.legacyOverviewLayoutStorageKey)
             userMapStorage.deleteAllUserMaps()
+        } else {
+            Self.migrateLegacyKeysIfNeeded(in: defaults)
         }
 
         let userArchives = arguments.contains(Self.emptyCatalogLaunchArgument)
             ? []
             : userMapStorage.loadAllRecords().map { userMapStorage.makeArchive(from: $0) }
-        let resolvedCatalog = arguments.contains(Self.emptyCatalogLaunchArgument)
+        let baseCatalog = arguments.contains(Self.emptyCatalogLaunchArgument)
             ? []
             : catalog + userArchives
+        let savedOrder = Self.loadLayerOrder(from: defaults)
+        let resolvedCatalog = Self.sortCatalog(baseCatalog, by: savedOrder)
         self.catalog = resolvedCatalog
 
         let persisted = Self.loadStates(from: defaults)
@@ -345,8 +378,30 @@ final class HistoricalMapLibraryStore: ObservableObject {
         }
         selectedMapID = archive.id
         defaults.set(archive.id, forKey: Self.selectedMapStorageKey)
+        persistLayerOrder()
         persist()
+        bumpLayerStateFingerprint()
         return archive
+    }
+
+    func updateUserMapMetadata(
+        id: String,
+        title: String,
+        yearNumber: String,
+        regionLabel: String
+    ) throws -> HistoricalMapArchive {
+        let updatedRecord = try userMapStorage.updateMetadata(
+            id: id,
+            title: title,
+            yearNumber: yearNumber,
+            regionLabel: regionLabel
+        )
+        let updatedArchive = userMapStorage.makeArchive(from: updatedRecord)
+        if let index = catalog.firstIndex(where: { $0.id == id }) {
+            catalog[index] = updatedArchive
+        }
+        bumpLayerStateFingerprint()
+        return updatedArchive
     }
 
     func deleteUserMap(id: String) {
@@ -366,7 +421,41 @@ final class HistoricalMapLibraryStore: ObservableObject {
                 defaults.removeObject(forKey: Self.selectedMapStorageKey)
             }
         }
+        persistLayerOrder()
         persist()
+        bumpLayerStateFingerprint()
+    }
+
+    func canMoveMap(id: String, offset: Int) -> Bool {
+        guard offset != 0,
+              let index = catalog.firstIndex(where: { $0.id == id }) else {
+            return false
+        }
+        return catalog.indices.contains(index + offset)
+    }
+
+    func moveMap(id: String, offset: Int) {
+        guard offset != 0,
+              let index = catalog.firstIndex(where: { $0.id == id }) else {
+            return
+        }
+        let target = index + offset
+        guard catalog.indices.contains(target) else { return }
+        let item = catalog.remove(at: index)
+        catalog.insert(item, at: target)
+        persistLayerOrder()
+        bumpLayerStateFingerprint()
+    }
+
+    func bringMapToFront(id: String) {
+        guard let index = catalog.firstIndex(where: { $0.id == id }),
+              index < catalog.count - 1 else {
+            return
+        }
+        let item = catalog.remove(at: index)
+        catalog.append(item)
+        persistLayerOrder()
+        bumpLayerStateFingerprint()
     }
 
     func loadUserRecord(id: String) -> UserMapRecord? {
@@ -388,13 +477,21 @@ final class HistoricalMapLibraryStore: ObservableObject {
                 id: map.id,
                 archiveURL: shanghaiProfile.displayURL(for: archiveURL),
                 bounds: shanghaiProfile.displayBounds(for: map.bounds, mapID: map.id),
-                opacity: state.opacity.alpha
+                opacity: state.opacity.alpha,
+                offsetMapPoints: shanghaiProfile.displayOffsetMapPoints(for: map.id)
             )
         }
     }
 
     var defaultFocusBounds: MKMapRect {
         catalog.first?.bounds ?? ShanghaiLayer.bounds
+    }
+
+    func defaultFocusBounds(shanghaiProfile: ShanghaiDisplayProfile) -> MKMapRect {
+        if let first = catalog.first {
+            return shanghaiProfile.displayBounds(for: first.bounds, mapID: first.id)
+        }
+        return shanghaiProfile.displayBounds(for: ShanghaiLayer.bounds, mapID: "shanghai1946")
     }
 
     var enabledCount: Int {
@@ -417,6 +514,19 @@ final class HistoricalMapLibraryStore: ObservableObject {
         statesByID[map.id] ?? map.defaultState
     }
 
+    func ensureEnabled(for mapID: String) {
+        guard let map = catalog.first(where: { $0.id == mapID }),
+              map.bundleURL != nil else {
+            return
+        }
+        var current = statesByID[mapID] ?? map.defaultState
+        guard !current.isEnabled else { return }
+        current.isEnabled = true
+        statesByID[mapID] = current
+        persist()
+        bumpLayerStateFingerprint()
+    }
+
     func setEnabled(_ isEnabled: Bool, for mapID: String) {
         guard var current = statesByID[mapID] ?? catalog.first(where: { $0.id == mapID })?.defaultState else {
             return
@@ -425,6 +535,7 @@ final class HistoricalMapLibraryStore: ObservableObject {
         current.isEnabled = isEnabled
         statesByID[mapID] = current
         persist()
+        bumpLayerStateFingerprint()
     }
 
     func setOpacity(_ opacity: HistoricalLayerOpacity, for mapID: String) {
@@ -435,6 +546,7 @@ final class HistoricalMapLibraryStore: ObservableObject {
         current.opacity = opacity
         statesByID[mapID] = current
         persist()
+        bumpLayerStateFingerprint()
     }
 
     func setDisplayMode(_ mode: HistoricalLayerDisplayMode, for mapID: String) {
@@ -454,6 +566,7 @@ final class HistoricalMapLibraryStore: ObservableObject {
         current = next
         statesByID[mapID] = current
         persist()
+        bumpLayerStateFingerprint()
     }
 
     func enableAllAvailableMaps() {
@@ -468,6 +581,7 @@ final class HistoricalMapLibraryStore: ObservableObject {
         }
         if changed {
             persist()
+            bumpLayerStateFingerprint()
         }
     }
 
@@ -506,12 +620,37 @@ final class HistoricalMapLibraryStore: ObservableObject {
                 defaults.set(selectedMapID, forKey: Self.selectedMapStorageKey)
             }
         }
+        persistLayerOrder()
         persist()
+        bumpLayerStateFingerprint()
+    }
+
+    private func bumpLayerStateFingerprint() {
+        layerStateFingerprint &+= 1
     }
 
     private func persist() {
         guard let encoded = try? JSONEncoder().encode(statesByID) else { return }
         defaults.set(encoded, forKey: Self.storageKey)
+    }
+
+    private func persistLayerOrder() {
+        defaults.set(catalog.map(\.id), forKey: Self.layerOrderStorageKey)
+    }
+
+    private static func migrateLegacyKeysIfNeeded(in defaults: UserDefaults) {
+        if defaults.object(forKey: storageKey) == nil,
+           let legacyStates = defaults.data(forKey: legacyStorageKey) {
+            defaults.set(legacyStates, forKey: storageKey)
+        }
+        if defaults.object(forKey: selectedMapStorageKey) == nil,
+           let legacySelected = defaults.string(forKey: legacySelectedMapStorageKey) {
+            defaults.set(legacySelected, forKey: selectedMapStorageKey)
+        }
+        if defaults.object(forKey: overviewLayoutStorageKey) == nil,
+           let legacyLayout = defaults.string(forKey: legacyOverviewLayoutStorageKey) {
+            defaults.set(legacyLayout, forKey: overviewLayoutStorageKey)
+        }
     }
 
     private static func loadStates(from defaults: UserDefaults) -> [String: HistoricalMapLayerState] {
@@ -520,5 +659,30 @@ final class HistoricalMapLibraryStore: ObservableObject {
             return [:]
         }
         return decoded
+    }
+
+    private static func loadLayerOrder(from defaults: UserDefaults) -> [String] {
+        defaults.stringArray(forKey: layerOrderStorageKey) ?? []
+    }
+
+    private static func sortCatalog(
+        _ maps: [HistoricalMapArchive],
+        by savedOrder: [String]
+    ) -> [HistoricalMapArchive] {
+        guard !savedOrder.isEmpty else { return maps }
+        let orderRank = Dictionary(uniqueKeysWithValues: savedOrder.enumerated().map { ($1, $0) })
+        return maps
+            .enumerated()
+            .sorted { lhs, rhs in
+                let leftRank = orderRank[lhs.element.id]
+                let rightRank = orderRank[rhs.element.id]
+                switch (leftRank, rightRank) {
+                case let (l?, r?): return l < r
+                case (_?, nil): return true
+                case (nil, _?): return false
+                case (nil, nil): return lhs.offset < rhs.offset
+                }
+            }
+            .map(\.element)
     }
 }

@@ -1,222 +1,354 @@
+import Foundation
+
 enum AppText {
-    static let libraryLabel = "Map Collection"
+    static let libraryLabel = String(localized: "Map Collection")
 
-    static let libraryHint = "Manage historical map layers, visibility, and opacity"
+    static let libraryHint = String(localized: "Manage historical map layers, visibility, and opacity")
 
-    static let locateLabel = "Current Location"
+    static let locateLabel = String(localized: "Current Location")
 
-    static let locateHint = "Show and center your current location on the map"
+    static let locateHint = String(localized: "Show and center your current location on the map")
 
-    static let doneLabel = "Done"
+    static let searchLabel = String(localized: "Search Places")
 
-    static let locationAlertTitle = "Location Access Needed"
+    static let searchHint = String(localized: "Search for a city, street, or landmark on the map")
 
-    static let locationAlertOpenSettings = "Open Settings"
+    static let closeSearchLabel = String(localized: "Close Search")
 
-    static let locationAlertOK = "OK"
+    static let searchPlaceholder = String(localized: "Search city, street, or landmark...")
 
-    static let locationAlertMessage = "Allow Mapfolio to access your location while using the app in Settings so your current position can be shown on the historical and modern maps."
+    static let searchNoResults = String(localized: "No matching places found")
+
+    static let firstLaunchPeekHint = String(localized: "Hold anywhere on the map to peek at modern streets")
+
+    static let firstLaunchPeekHintDismissLabel = String(localized: "Dismiss peek hint")
+
+    static let doneLabel = String(localized: "Done")
+
+    static let locationAlertTitle = String(localized: "Location Access Needed")
+
+    static let locationAlertOpenSettings = String(localized: "Open Settings")
+
+    static let locationAlertOK = String(localized: "OK")
+
+    static let locationAlertMessage = String(localized: "Allow Mapfolio to access your location while using the app in Settings so your current position can be shown on the historical and modern maps.")
 
     static func activeLayersCount(enabled: Int, total: Int) -> String {
-        "\(enabled) / \(total) Active"
+        String(localized: "\(enabled) / \(total) Active")
     }
 
     static func overviewLayoutToggleLabel(layout: MapLibraryOverviewLayout) -> String {
         switch layout {
-        case .grid: "Switch to List View"
-        case .list: "Switch to Grid View"
+        case .grid: String(localized: "Switch to List View")
+        case .list: String(localized: "Switch to Grid View")
         }
     }
 
-    static let tiltStageHint = "Drag to inspect in 3D"
+    static let tiltStageHint = String(localized: "Drag to inspect in 3D")
 
-    static let modernBasemapOnlyNotice = "Showing modern basemap only"
+    static let modernBasemapOnlyNotice = String(localized: "Showing modern basemap only")
 
-    static let enableAllTitle = "Enable All"
+    static let enableAllTitle = String(localized: "Enable All")
 
-    static let enableAllAccessibilityLabel = "Enable all available layers"
+    static let enableAllAccessibilityLabel = String(localized: "Enable all available layers")
 
-    static let emptyLibraryTitle = "No Maps in Collection"
+    static let emptyLibraryTitle = String(localized: "No Maps in Collection")
 
-    static let emptyLibraryMessage = "Your map collection is empty. Restore the built-in historical maps to overlay and compare historical streets against the modern basemap."
+    static let emptyLibraryMessage = String(localized: "Your map collection is empty. Restore the built-in historical maps to overlay and compare historical streets against the modern basemap.")
 
-    static let restoreBuiltInMapsTitle = "Restore Built-in Maps"
+    static let restoreBuiltInMapsTitle = String(localized: "Restore Built-in Maps")
 
     static func missingLocalArchiveWarning(yearLabel: String) -> String {
-        "Local map archive for \(yearLabel) not found"
+        String(localized: "Local map archive for \(yearLabel) not found")
     }
 
-    static let archiveSourceTitle = "Archive Source"
+    static let archiveSourceTitle = String(localized: "Archive Source")
 
     static func archiveSourceAccessibilityLabel(displayTitle: String) -> String {
-        "View archive source for \(displayTitle)"
+        String(localized: "View archive source for \(displayTitle)")
     }
 
-    static let viewMapSheetTitle = "View Map Sheet"
+    static let viewMapSheetTitle = String(localized: "View Map Sheet")
 
     static func viewMapSheetAccessibilityLabel(displayTitle: String) -> String {
-        "View \(displayTitle) map sheet"
+        String(localized: "View \(displayTitle) map sheet")
     }
 
     static func viewMapSheetAccessibilityHint(regionLabel: String) -> String {
-        "Return to the map and move the camera to \(regionLabel)"
+        String(localized: "Return to the map and move the camera to \(regionLabel)")
     }
 
     static func previewAccessibilityLabel(displayTitle: String, modeTitle: String) -> String {
-        "\(displayTitle) preview sheet, currently \(modeTitle)"
+        String(localized: "\(displayTitle) preview sheet, currently \(modeTitle)")
     }
 
     static func gridCardAccessibilityLabel(displayTitle: String, modeTitle: String) -> String {
-        "\(displayTitle), \(modeTitle)"
+        String(localized: "\(displayTitle), \(modeTitle)")
     }
 
     static func triStateAccessibilityLabel(displayTitle: String, modeTitle: String) -> String {
-        "\(displayTitle), \(modeTitle)"
+        String(localized: "\(displayTitle), \(modeTitle)")
     }
 
-    static let importMapLabel = "Import Map from Photos"
+    static let importMapLabel = String(localized: "Import Map from Photos")
 
-    static let userMapDefaultTag = "CUSTOM"
+    static let importFromPhotosTitle = String(localized: "Import from Photos")
 
-    static let userMapDefaultTitle = "Imported Map"
+    static let importFromFilesTitle = String(localized: "Import from Files or PDF")
 
-    static let userMapDefaultRegion = "Photos"
+    static let importFileFailedTitle = String(localized: "Could Not Open File")
+
+    static let importFileFailedMessage = String(localized: "Please choose a valid image or PDF document.")
+
+    static let userMapDefaultTag = String(localized: "CUSTOM")
+
+    static let userMapDefaultTitle = String(localized: "Imported Map")
+
+    static let userMapDefaultRegion = String(localized: "Photos")
 
     static func userMapAttribution(pinCount: Int) -> String {
         if pinCount == 0 {
-            return "Imported from Photos · Rough alignment"
+            return String(localized: "Imported from Photos · Rough alignment")
         } else if pinCount == 1 {
-            return "Imported from Photos · 1 alignment pin"
+            return String(localized: "Imported from Photos · 1 alignment pin")
         } else {
-            return "Imported from Photos · \(pinCount) alignment pins"
+            return String(localized: "Imported from Photos · \(pinCount) alignment pins")
         }
     }
 
-    static let recalibrateTitle = "Recalibrate"
+    static let editInfoTitle = String(localized: "Edit Info")
 
-    static let deleteMapTitle = "Delete"
+    static let editInfoSheetTitle = String(localized: "Edit Map Details")
 
-    static let deleteMapAlertTitle = "Delete Imported Map?"
+    static let editInfoSaveFailedTitle = String(localized: "Could Not Update Map")
+
+    static let layerOrderLabel = String(localized: "Layer Order")
+
+    static let layerOrderMoveUpLabel = String(localized: "Move Layer Up")
+
+    static let layerOrderMoveDownLabel = String(localized: "Move Layer Down")
+
+    static let layerOrderBringToFrontLabel = String(localized: "Bring Layer to Front")
+
+    static let layerOrderMoveUpHint = String(localized: "Draws this map above the next layer")
+
+    static let layerOrderMoveDownHint = String(localized: "Draws this map below the previous layer")
+
+    static func layerOrderRank(fromTop: Int, total: Int) -> String {
+        String(localized: "#\(fromTop) of \(total)")
+    }
+
+    static let recalibrateTitle = String(localized: "Recalibrate")
+
+    static let deleteMapTitle = String(localized: "Delete")
+
+    static let deleteMapAlertTitle = String(localized: "Delete Imported Map?")
 
     static func deleteMapAlertMessage(title: String) -> String {
-        "“\(title)” and its local tiles will be permanently removed."
+        String(localized: "“\(title)” and its local tiles will be permanently removed.")
     }
 
-    static let cancelLabel = "Cancel"
+    static let cancelLabel = String(localized: "Cancel")
 
-    static let saveLabel = "Save"
+    static let saveLabel = String(localized: "Save")
 
-    static let backLabel = "Back"
+    static let backLabel = String(localized: "Back")
 
-    static let calibrationStagePlaceTitle = "1. Place"
+    static let calibrationStagePlaceTitle = String(localized: "1. Place")
 
     static func calibrationStagePinsTitle(count: Int) -> String {
-        count > 0 ? "2. Pins (\(count))" : "2. Pins"
+        count > 0 ? String(localized: "2. Pins (\(count))") : String(localized: "2. Pins")
     }
 
-    static let calibrationSearchPlaceholder = "Search city or landmark..."
+    static let calibrationSearchPlaceholder = String(localized: "Search city or landmark...")
 
-    static let calibrationAdjustSheetMode = "Adjust Map"
+    static let calibrationAdjustSheetMode = String(localized: "Adjust Map")
 
-    static let calibrationMoveBasemapMode = "Move Basemap"
+    static let calibrationMoveBasemapMode = String(localized: "Move Basemap")
 
-    static let calibrationCenterSheetHere = "Bring Map Here"
+    static let calibrationCenterSheetHere = String(localized: "Bring Map Here")
 
-    static let calibrationRotate90Label = "Rotate 90°"
+    static let calibrationRotate90Label = String(localized: "Rotate 90°")
 
-    static let calibrationPeekHoldLabel = "Hold to peek modern map"
+    static let calibrationPeekHoldLabel = String(localized: "Hold to peek modern map")
 
-    static let calibrationPinsLockNotice = "Controlled by pins · Clear pins to drag freely"
+    static let calibrationPinsLockNotice = String(localized: "Controlled by pins · Clear pins to drag freely")
 
-    static let calibrationResetPinsTitle = "Clear Pins"
+    static let calibrationResetPinsTitle = String(localized: "Clear Pins")
 
-    static let calibrationAddPinTitle = "Add Alignment Pin"
+    static let calibrationAddPinTitle = String(localized: "Add Alignment Pin")
 
-    static let calibrationAddAnotherPinTitle = "Add Pin"
+    static let calibrationAddAnotherPinTitle = String(localized: "Add Pin")
 
-    static let calibrationNextPinsTitle = "Next: Add Pins"
+    static let calibrationNextPinsTitle = String(localized: "Next: Add Pins")
 
     static func calibrationContinueToPinsTitle(count: Int) -> String {
-        "Continue to Pins (\(count))"
+        String(localized: "Continue to Pins (\(count))")
     }
 
-    static let calibrationFinishAndSaveTitle = "Done & Save"
+    static let calibrationFinishAndSaveTitle = String(localized: "Done & Save")
 
-    static let calibrationStage1Hint = "Drag, pinch & twist on the map to adjust it, or outside to move the basemap."
+    static let calibrationStage1Hint = String(localized: "Drag, pinch & twist on the map to adjust it, or outside to move the basemap.")
 
     static func calibrationRecommendedPinsHint(currentCount: Int, minimumRecommended: Int) -> String {
         switch currentCount {
         case 0:
-            return "0/\(minimumRecommended) pins · Add at least \(minimumRecommended) pins for accurate alignment"
+            return String(localized: "0/\(minimumRecommended) pins · Add at least \(minimumRecommended) pins for accurate alignment")
         case 1:
-            return "1/\(minimumRecommended) pins · Add 2 more to lock scale & rotation"
+            return String(localized: "1/\(minimumRecommended) pins · Add 2 more to lock scale & rotation")
         case 2:
-            return "2/\(minimumRecommended) pins · Add 1 more for full alignment"
+            return String(localized: "2/\(minimumRecommended) pins · Add 1 more for full alignment")
         default:
-            return "\(currentCount) pins · Ready to save, or add more to refine"
+            return String(localized: "\(currentCount) pins · Ready to save, or add more to refine")
         }
     }
 
-    static let calibrationFewPinsAlertTitle = "At Least 3 Pins Recommended"
+    static let calibrationFewPinsAlertTitle = String(localized: "At Least 3 Pins Recommended")
 
     static func calibrationFewPinsAlertMessage(pinCount: Int, minimumRecommended: Int) -> String {
         switch pinCount {
         case 0:
-            return "For accurate map alignment, add at least \(minimumRecommended) landmark pins first. Saving now will only keep your rough placement."
+            return String(localized: "For accurate map alignment, add at least \(minimumRecommended) landmark pins first. Saving now will only keep your rough placement.")
         case 1:
-            return "You currently have 1 pin. At least \(minimumRecommended) pins are recommended so Mapfolio can align scale, rotation, and stretch accurately."
+            return String(localized: "You currently have 1 pin. At least \(minimumRecommended) pins are recommended so Mapfolio can align scale, rotation, and stretch accurately.")
         default:
-            return "You currently have \(pinCount) pins. Adding at least \(minimumRecommended) pins is recommended for full alignment accuracy."
+            return String(localized: "You currently have \(pinCount) pins. Adding at least \(minimumRecommended) pins is recommended for full alignment accuracy.")
         }
     }
 
     static func calibrationFewPinsContinueTitle(pinCount: Int) -> String {
-        pinCount == 0 ? "Add Pins" : "Add More Pins"
+        pinCount == 0 ? String(localized: "Add Pins") : String(localized: "Add More Pins")
     }
 
-    static let calibrationFewPinsSaveAnywayTitle = "Save Anyway"
+    static let calibrationFewPinsSaveAnywayTitle = String(localized: "Save Anyway")
 
-    static let calibrationPickSourceBanner = "Step 1/2 · Aim crosshair at a landmark on your map"
+    static let calibrationPickSourceBanner = String(localized: "Step 1/2 · Aim crosshair at a landmark on your map")
 
-    static let calibrationPickSourceOutsideHint = "Move the crosshair onto your uploaded map"
+    static let calibrationPickSourceOutsideHint = String(localized: "Move the crosshair onto your uploaded map")
 
-    static let calibrationLockMapPointTitle = "Lock Map Point"
+    static let calibrationLockMapPointTitle = String(localized: "Lock Map Point")
 
-    static let calibrationPickTargetBanner = "Step 2/2 · Aim at the same spot on the modern map"
+    static let calibrationPickTargetBanner = String(localized: "Step 2/2 · Aim at the same spot on the modern map")
 
-    static let calibrationMatchHereTitle = "Match Here"
+    static let calibrationMatchHereTitle = String(localized: "Match Here")
 
     static func calibrationFitSummary(mode: CalibrationFitMode, pinCount: Int, meanErrorMeters: Double) -> String {
         switch mode {
         case .rough:
-            return "Rough alignment · Add pins for higher accuracy"
+            return String(localized: "Rough alignment · Add pins for higher accuracy")
         case .translation:
-            return "1 pin · Position locked"
+            return String(localized: "1 pin · Position locked")
         case .similarity:
-            return "\(pinCount) pins · Scale & rotation locked"
+            return String(localized: "\(pinCount) pins · Scale & rotation locked")
         case .affine:
             if pinCount >= 4 && meanErrorMeters >= 1 {
-                return "\(pinCount) pins · Affine fit (±\(Int(meanErrorMeters.rounded())) m avg)"
+                return String(localized: "\(pinCount) pins · Affine fit (±\(Int(meanErrorMeters.rounded())) m avg)")
             }
-            return "\(pinCount) pins · Affine fit"
+            return String(localized: "\(pinCount) pins · Affine fit")
         }
     }
 
-    static let calibrationSaveSheetTitle = "Save to Collection"
+    static let calibrationSaveSheetTitle = String(localized: "Save to Collection")
 
-    static let calibrationTitleFieldLabel = "Map Title"
+    static let calibrationTitleFieldLabel = String(localized: "Map Title")
 
-    static let calibrationYearFieldLabel = "Year (Optional)"
+    static let calibrationYearFieldLabel = String(localized: "Year (Optional)")
 
-    static let calibrationRegionFieldLabel = "Place / Area (Optional)"
+    static let calibrationRegionFieldLabel = String(localized: "Place / Area (Optional)")
 
-    static let calibrationBakingProgressLabel = "Generating local map tiles..."
+    static let calibrationBakingProgressLabel = String(localized: "Generating local map tiles...")
 
-    static let calibrationImportFailedTitle = "Could Not Open Photo"
+    static let calibrationImportFailedTitle = String(localized: "Could Not Open Photo")
 
-    static let calibrationImportFailedMessage = "Please choose a standard image from your Photos library."
+    static let calibrationImportFailedMessage = String(localized: "Please choose a standard image from your Photos library.")
 
-    static let calibrationSaveFailedTitle = "Could Not Save Map"
+    static let calibrationSaveFailedTitle = String(localized: "Could Not Save Map")
 
-    static let calibrationGhostToggleLabel = "Toggle overlay ghost"
+    static let calibrationGhostToggleLabel = String(localized: "Toggle overlay ghost")
+
+    static let calibrationCropLabel = String(localized: "Crop")
+
+    static let calibrationCropTitle = String(localized: "Crop Map Sheet")
+
+    static let calibrationCropHint = String(localized: "Drag the edges or corners to trim borders and legends.")
+
+    static let calibrationCropResetLabel = String(localized: "Reset")
+
+    static let calibrationCropApplyLabel = String(localized: "Apply Crop")
+
+    static let calibrationUndoPinLabel = String(localized: "Undo Pin")
+
+    static func calibrationRepickTargetBanner(index: Int) -> String {
+        String(localized: "Reposition Pin #\(index) · Aim at the matching spot on the modern map")
+    }
+
+    static func calibrationRetargetPinAccessibilityLabel(index: Int) -> String {
+        String(localized: "Reposition alignment pin \(index)")
+    }
+
+    static let calibrationDiscardAlertTitle = String(localized: "Discard Alignment Changes?")
+
+    static let calibrationDiscardAlertMessage = String(localized: "Your current placement and alignment pins have not been saved.")
+
+    static let calibrationDiscardKeepEditingTitle = String(localized: "Keep Editing")
+
+    static let calibrationDiscardConfirmTitle = String(localized: "Discard")
+
+    // MARK: - About Sheet
+
+    static let aboutLabel = String(localized: "About Mapfolio")
+
+    static let aboutAppTitle = String(localized: "Mapfolio")
+
+    static let aboutSubtitle = String(localized: "Historical Map Overlays & Archival Georeferencing")
+
+    static let aboutTipsSectionTitle = String(localized: "GESTURES & WORKFLOW")
+
+    static let aboutTipPeekTitle = String(localized: "Hold to Peek")
+
+    static let aboutTipPeekDetail = String(localized: "Press and hold anywhere on the main map to temporarily reveal the modern basemap underneath.")
+
+    static let aboutTipSearchTitle = String(localized: "Search Landmarks")
+
+    static let aboutTipSearchDetail = String(localized: "Tap the search button on the map to jump directly to modern streets, districts, and landmarks.")
+
+    static let aboutTipImportTitle = String(localized: "Import Photos & PDFs")
+
+    static let aboutTipImportDetail = String(localized: "Use the + button in Map Collection to import historical scans from your Photos library or Files and PDF documents.")
+
+    static let aboutTipAlignTitle = String(localized: "2-Stage Alignment")
+
+    static let aboutTipAlignDetail = String(localized: "Roughly position and twist your map first, then place 3 or more landmark pins for an accurate affine fit.")
+
+    static let aboutDisclaimerSectionTitle = String(localized: "HISTORICAL ACCURACY")
+
+    static let aboutDisclaimerBody = String(localized: "Historical maps are digitized archival prints whose projections, coastlines, and surveys naturally differ from modern cartography. Mapfolio is designed for historical exploration and study, not for navigation or safety-critical positioning.")
+
+    static let aboutCreditsSectionTitle = String(localized: "BUILT-IN ARCHIVE SOURCES")
+
+    static let aboutCreditStanfordTitle = String(localized: "Stanford University Libraries")
+
+    static let aboutCreditStanfordDetail = String(localized: "Virtual Shanghai · 1946 Detailed Street Map of Shanghai")
+
+    static let aboutCreditLOCTitle = String(localized: "Library of Congress")
+
+    static let aboutCreditLOCDetail = String(localized: "1930 Complete Detailed Map of Beiping")
+
+    static let aboutCreditBPLTitle = String(localized: "Leventhal Map & Education Center, BPL")
+
+    static let aboutCreditBPLDetail = String(localized: "1811 Paris & c. 1765 London Historical Plans")
+
+    static let aboutCreditAllmapsTitle = String(localized: "Allmaps")
+
+    static let aboutCreditAllmapsDetail = String(localized: "Open IIIF georeferencing specifications & tooling")
+
+    static let aboutFeedbackSectionTitle = String(localized: "FEEDBACK")
+
+    static let aboutSendFeedbackTitle = String(localized: "Send Feedback")
+
+    static let aboutFeedbackDetail = String(localized: "Share bug reports, map requests, or alignment notes.")
+
+    static func aboutVersionLabel(version: String) -> String {
+        String(localized: "Version \(version)")
+    }
 }

@@ -1,7 +1,9 @@
+import CoreGraphics
 import Foundation
 import MapKit
 
-/// A display choice for this one historical sheet, not a general coordinate conversion.
+/// A display choice for historical sheets affected by mainland basemap shifts,
+/// not a general coordinate conversion.
 enum ShanghaiDisplayProfile: String {
     case source
     case mainland
@@ -35,38 +37,34 @@ enum ShanghaiDisplayProfile: String {
         return nil
     }
 
-    func displayBounds(for original: MKMapRect, mapID: String, bundle: Bundle = .main) -> MKMapRect {
-        guard self == .mainland else { return original }
+    func displayOffsetMapPoints(for mapID: String) -> CGPoint {
+        guard self == .mainland else { return .zero }
         // Keep these projected metres synchronized with scripts/build_tiles.py and scripts/allmaps_specs.json.
         let pointsPerProjectedMetre = MKMapRect.world.width / (2 * Double.pi * 6_378_137)
         switch mapID {
         case "shanghai1946":
-            guard bundle.url(forResource: "Shanghai1946Mainland", withExtension: "sqlite") != nil else {
-                return original
-            }
-            return original.offsetBy(dx: 485 * pointsPerProjectedMetre,
-                                     dy: 300 * pointsPerProjectedMetre)
+            return CGPoint(
+                x: 485 * pointsPerProjectedMetre,
+                y: 300 * pointsPerProjectedMetre
+            )
         case "beijing1930":
-            guard bundle.url(forResource: "Beijing1930Mainland", withExtension: "sqlite") != nil else {
-                return original
-            }
-            return original.offsetBy(dx: 695 * pointsPerProjectedMetre,
-                                     dy: -204 * pointsPerProjectedMetre)
+            return CGPoint(
+                x: 695 * pointsPerProjectedMetre,
+                y: -204 * pointsPerProjectedMetre
+            )
         default:
-            return original
+            return .zero
         }
     }
 
+    func displayBounds(for original: MKMapRect, mapID: String, bundle: Bundle = .main) -> MKMapRect {
+        let offset = displayOffsetMapPoints(for: mapID)
+        guard offset != .zero else { return original }
+        return original.offsetBy(dx: Double(offset.x), dy: Double(offset.y))
+    }
+
     func displayURL(for sourceURL: URL, bundle: Bundle = .main) -> URL {
-        guard self == .mainland else { return sourceURL }
-        switch sourceURL.lastPathComponent {
-        case "Shanghai1946.sqlite":
-            return bundle.url(forResource: "Shanghai1946Mainland", withExtension: "sqlite") ?? sourceURL
-        case "Beijing1930.sqlite":
-            return bundle.url(forResource: "Beijing1930Mainland", withExtension: "sqlite") ?? sourceURL
-        default:
-            return sourceURL
-        }
+        sourceURL
     }
 }
 
@@ -78,6 +76,7 @@ final class ShanghaiDisplayAlignment: ObservableObject {
     private static let cacheKey = "historicalMaps.shanghai.displayProfile"
     @Published private(set) var profile: ShanghaiDisplayProfile
     private var didResolve = false
+    private var isResolving = false
     private let defaults: UserDefaults
 
     init(defaults: UserDefaults = .standard) {
@@ -86,9 +85,9 @@ final class ShanghaiDisplayAlignment: ObservableObject {
     }
 
     func resolve() async {
-        guard !didResolve, !Task.isCancelled else { return }
-        didResolve = true
-        defer { if Task.isCancelled { didResolve = false } }
+        guard !didResolve, !isResolving, !Task.isCancelled else { return }
+        isResolving = true
+        defer { isResolving = false }
 
         var votes: [ShanghaiDisplayProfile: Int] = [:]
         for landmark in ShanghaiDisplayProfile.landmarks {
@@ -112,6 +111,7 @@ final class ShanghaiDisplayAlignment: ObservableObject {
             if votes[vote] == 2 {
                 defaults.set(vote.rawValue, forKey: Self.cacheKey)
                 profile = vote
+                didResolve = true
                 break
             }
         }

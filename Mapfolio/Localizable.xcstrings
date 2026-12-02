@@ -1,0 +1,1619 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "#%@ of %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "#%@ of %lld"
+          }
+        }
+      }
+    },
+    "%@ preview sheet, currently %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ preview sheet, currently %2$@"
+          }
+        }
+      }
+    },
+    "%@, %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "%lld / %lld Active": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld / %2$lld Active"
+          }
+        }
+      }
+    },
+    "%lld pins · Affine fit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld pins · Affine fit"
+          }
+        }
+      }
+    },
+    "%lld pins · Affine fit (±%lld m avg)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld pins · Affine fit (±%2$lld m avg)"
+          }
+        }
+      }
+    },
+    "%lld pins · Affine fit (±%lld)) m avg)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld pins · Affine fit (±%lld)) m avg)"
+          }
+        }
+      }
+    },
+    "%lld pins · Ready to save, or add more to refine": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld pins · Ready to save, or add more to refine"
+          }
+        }
+      }
+    },
+    "%lld pins · Scale & rotation locked": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld pins · Scale & rotation locked"
+          }
+        }
+      }
+    },
+    "0/%lld pins · Add at least %lld pins for accurate alignment": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "0/%1$lld pins · Add at least %2$lld pins for accurate alignment"
+          }
+        }
+      }
+    },
+    "1 pin · Position locked": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 pin · Position locked"
+          }
+        }
+      }
+    },
+    "1. Place": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. Place"
+          }
+        }
+      }
+    },
+    "1/%lld pins · Add 2 more to lock scale & rotation": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1/%lld pins · Add 2 more to lock scale & rotation"
+          }
+        }
+      }
+    },
+    "1811 Paris & c. 1765 London Historical Plans": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1811 Paris & c. 1765 London Historical Plans"
+          }
+        }
+      }
+    },
+    "1930 Complete Detailed Map of Beiping": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1930 Complete Detailed Map of Beiping"
+          }
+        }
+      }
+    },
+    "2-Stage Alignment": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2-Stage Alignment"
+          }
+        }
+      }
+    },
+    "2. Pins": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2. Pins"
+          }
+        }
+      }
+    },
+    "2. Pins (%lld)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2. Pins (%lld)"
+          }
+        }
+      }
+    },
+    "2/%lld pins · Add 1 more for full alignment": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2/%lld pins · Add 1 more for full alignment"
+          }
+        }
+      }
+    },
+    "About Mapfolio": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About Mapfolio"
+          }
+        }
+      }
+    },
+    "Add Alignment Pin": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Alignment Pin"
+          }
+        }
+      }
+    },
+    "Add More Pins": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add More Pins"
+          }
+        }
+      }
+    },
+    "Add Pin": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Pin"
+          }
+        }
+      }
+    },
+    "Add Pins": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Pins"
+          }
+        }
+      }
+    },
+    "Adjust Map": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adjust Map"
+          }
+        }
+      }
+    },
+    "Allmaps": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allmaps"
+          }
+        }
+      }
+    },
+    "Allow Mapfolio to access your location while using the app in Settings so your current position can be shown on the historical and modern maps.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow Mapfolio to access your location while using the app in Settings so your current position can be shown on the historical and modern maps."
+          }
+        }
+      }
+    },
+    "Apply Crop": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply Crop"
+          }
+        }
+      }
+    },
+    "Archive Source": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archive Source"
+          }
+        }
+      }
+    },
+    "At Least 3 Pins Recommended": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At Least 3 Pins Recommended"
+          }
+        }
+      }
+    },
+    "BUILT-IN ARCHIVE SOURCES": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BUILT-IN ARCHIVE SOURCES"
+          }
+        }
+      }
+    },
+    "Back": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        }
+      }
+    },
+    "Bring Layer to Front": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bring Layer to Front"
+          }
+        }
+      }
+    },
+    "Bring Map Here": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bring Map Here"
+          }
+        }
+      }
+    },
+    "CUSTOM": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CUSTOM"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "Clear Pins": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear Pins"
+          }
+        }
+      }
+    },
+    "Close Search": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close Search"
+          }
+        }
+      }
+    },
+    "Continue to Pins (%lld)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue to Pins (%lld)"
+          }
+        }
+      }
+    },
+    "Controlled by pins · Clear pins to drag freely": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controlled by pins · Clear pins to drag freely"
+          }
+        }
+      }
+    },
+    "Could Not Open File": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could Not Open File"
+          }
+        }
+      }
+    },
+    "Could Not Open Photo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could Not Open Photo"
+          }
+        }
+      }
+    },
+    "Could Not Save Map": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could Not Save Map"
+          }
+        }
+      }
+    },
+    "Could Not Update Map": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could Not Update Map"
+          }
+        }
+      }
+    },
+    "Crop": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crop"
+          }
+        }
+      }
+    },
+    "Crop Map Sheet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crop Map Sheet"
+          }
+        }
+      }
+    },
+    "Current Location": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current Location"
+          }
+        }
+      }
+    },
+    "Delete": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        }
+      }
+    },
+    "Delete Imported Map?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete Imported Map?"
+          }
+        }
+      }
+    },
+    "Discard": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discard"
+          }
+        }
+      }
+    },
+    "Discard Alignment Changes?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discard Alignment Changes?"
+          }
+        }
+      }
+    },
+    "Dismiss peek hint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dismiss peek hint"
+          }
+        }
+      }
+    },
+    "Done": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "Done & Save": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done & Save"
+          }
+        }
+      }
+    },
+    "Drag the edges or corners to trim borders and legends.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag the edges or corners to trim borders and legends."
+          }
+        }
+      }
+    },
+    "Drag to inspect in 3D": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag to inspect in 3D"
+          }
+        }
+      }
+    },
+    "Drag, pinch & twist on the map to adjust it, or outside to move the basemap.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag, pinch & twist on the map to adjust it, or outside to move the basemap."
+          }
+        }
+      }
+    },
+    "Draws this map above the next layer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Draws this map above the next layer"
+          }
+        }
+      }
+    },
+    "Draws this map below the previous layer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Draws this map below the previous layer"
+          }
+        }
+      }
+    },
+    "Edit Info": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit Info"
+          }
+        }
+      }
+    },
+    "Edit Map Details": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit Map Details"
+          }
+        }
+      }
+    },
+    "Enable All": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enable All"
+          }
+        }
+      }
+    },
+    "Enable all available layers": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enable all available layers"
+          }
+        }
+      }
+    },
+    "FEEDBACK": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FEEDBACK"
+          }
+        }
+      }
+    },
+    "For accurate map alignment, add at least %lld landmark pins first. Saving now will only keep your rough placement.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For accurate map alignment, add at least %lld landmark pins first. Saving now will only keep your rough placement."
+          }
+        }
+      }
+    },
+    "GESTURES & WORKFLOW": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GESTURES & WORKFLOW"
+          }
+        }
+      }
+    },
+    "Generating local map tiles...": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Generating local map tiles..."
+          }
+        }
+      }
+    },
+    "HISTORICAL ACCURACY": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HISTORICAL ACCURACY"
+          }
+        }
+      }
+    },
+    "Hidden": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hidden"
+          }
+        }
+      }
+    },
+    "Historical Map Overlays & Archival Georeferencing": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historical Map Overlays & Archival Georeferencing"
+          }
+        }
+      }
+    },
+    "Historical maps are digitized archival prints whose projections, coastlines, and surveys naturally differ from modern cartography. Mapfolio is designed for historical exploration and study, not for navigation or safety-critical positioning.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historical maps are digitized archival prints whose projections, coastlines, and surveys naturally differ from modern cartography. Mapfolio is designed for historical exploration and study, not for navigation or safety-critical positioning."
+          }
+        }
+      }
+    },
+    "Hold anywhere on the map to peek at modern streets": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold anywhere on the map to peek at modern streets"
+          }
+        }
+      }
+    },
+    "Hold to Peek": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold to Peek"
+          }
+        }
+      }
+    },
+    "Hold to peek modern map": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold to peek modern map"
+          }
+        }
+      }
+    },
+    "Import Map from Photos": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import Map from Photos"
+          }
+        }
+      }
+    },
+    "Import Photos & PDFs": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import Photos & PDFs"
+          }
+        }
+      }
+    },
+    "Import from Files or PDF": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import from Files or PDF"
+          }
+        }
+      }
+    },
+    "Import from Photos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import from Photos"
+          }
+        }
+      }
+    },
+    "Imported Map": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imported Map"
+          }
+        }
+      }
+    },
+    "Imported from Photos · %lld alignment pins": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imported from Photos · %lld alignment pins"
+          }
+        }
+      }
+    },
+    "Imported from Photos · 1 alignment pin": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imported from Photos · 1 alignment pin"
+          }
+        }
+      }
+    },
+    "Imported from Photos · Rough alignment": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imported from Photos · Rough alignment"
+          }
+        }
+      }
+    },
+    "Keep Editing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep Editing"
+          }
+        }
+      }
+    },
+    "Layer Order": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Layer Order"
+          }
+        }
+      }
+    },
+    "Leventhal Map & Education Center, BPL": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leventhal Map & Education Center, BPL"
+          }
+        }
+      }
+    },
+    "Library of Congress": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Library of Congress"
+          }
+        }
+      }
+    },
+    "Local map archive for %@ not found": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local map archive for %@ not found"
+          }
+        }
+      }
+    },
+    "Location Access Needed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Location Access Needed"
+          }
+        }
+      }
+    },
+    "Lock Map Point": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lock Map Point"
+          }
+        }
+      }
+    },
+    "Manage historical map layers, visibility, and opacity": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manage historical map layers, visibility, and opacity"
+          }
+        }
+      }
+    },
+    "Map Collection": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Map Collection"
+          }
+        }
+      }
+    },
+    "Map Title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Map Title"
+          }
+        }
+      }
+    },
+    "Mapfolio": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapfolio"
+          }
+        }
+      }
+    },
+    "Match Here": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Match Here"
+          }
+        }
+      }
+    },
+    "Move Basemap": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move Basemap"
+          }
+        }
+      }
+    },
+    "Move Layer Down": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move Layer Down"
+          }
+        }
+      }
+    },
+    "Move Layer Up": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move Layer Up"
+          }
+        }
+      }
+    },
+    "Move the crosshair onto your uploaded map": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move the crosshair onto your uploaded map"
+          }
+        }
+      }
+    },
+    "Next: Add Pins": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next: Add Pins"
+          }
+        }
+      }
+    },
+    "No Maps in Collection": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Maps in Collection"
+          }
+        }
+      }
+    },
+    "No matching places found": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No matching places found"
+          }
+        }
+      }
+    },
+    "OK": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "Opaque": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opaque"
+          }
+        }
+      }
+    },
+    "Open IIIF georeferencing specifications & tooling": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open IIIF georeferencing specifications & tooling"
+          }
+        }
+      }
+    },
+    "Open Settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Settings"
+          }
+        }
+      }
+    },
+    "Photos": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos"
+          }
+        }
+      }
+    },
+    "Place / Area (Optional)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Place / Area (Optional)"
+          }
+        }
+      }
+    },
+    "Please choose a standard image from your Photos library.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Please choose a standard image from your Photos library."
+          }
+        }
+      }
+    },
+    "Please choose a valid image or PDF document.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Please choose a valid image or PDF document."
+          }
+        }
+      }
+    },
+    "Press and hold anywhere on the main map to temporarily reveal the modern basemap underneath.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Press and hold anywhere on the main map to temporarily reveal the modern basemap underneath."
+          }
+        }
+      }
+    },
+    "Recalibrate": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recalibrate"
+          }
+        }
+      }
+    },
+    "Reposition Pin #%lld · Aim at the matching spot on the modern map": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reposition Pin #%lld · Aim at the matching spot on the modern map"
+          }
+        }
+      }
+    },
+    "Reposition alignment pin %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reposition alignment pin %lld"
+          }
+        }
+      }
+    },
+    "Reset": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset"
+          }
+        }
+      }
+    },
+    "Restore Built-in Maps": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore Built-in Maps"
+          }
+        }
+      }
+    },
+    "Return to the map and move the camera to %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Return to the map and move the camera to %@"
+          }
+        }
+      }
+    },
+    "Rotate 90°": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rotate 90°"
+          }
+        }
+      }
+    },
+    "Rough alignment · Add pins for higher accuracy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rough alignment · Add pins for higher accuracy"
+          }
+        }
+      }
+    },
+    "Roughly position and twist your map first, then place 3 or more landmark pins for an accurate affine fit.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roughly position and twist your map first, then place 3 or more landmark pins for an accurate affine fit."
+          }
+        }
+      }
+    },
+    "Save": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        }
+      }
+    },
+    "Save Anyway": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save Anyway"
+          }
+        }
+      }
+    },
+    "Save to Collection": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save to Collection"
+          }
+        }
+      }
+    },
+    "Search Landmarks": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search Landmarks"
+          }
+        }
+      }
+    },
+    "Search Places": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search Places"
+          }
+        }
+      }
+    },
+    "Search city or landmark...": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search city or landmark..."
+          }
+        }
+      }
+    },
+    "Search city, street, or landmark...": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search city, street, or landmark..."
+          }
+        }
+      }
+    },
+    "Search for a city, street, or landmark on the map": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search for a city, street, or landmark on the map"
+          }
+        }
+      }
+    },
+    "Send Feedback": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send Feedback"
+          }
+        }
+      }
+    },
+    "Share bug reports, map requests, or alignment notes.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share bug reports, map requests, or alignment notes."
+          }
+        }
+      }
+    },
+    "Show and center your current location on the map": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show and center your current location on the map"
+          }
+        }
+      }
+    },
+    "Showing modern basemap only": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Showing modern basemap only"
+          }
+        }
+      }
+    },
+    "Stanford University Libraries": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stanford University Libraries"
+          }
+        }
+      }
+    },
+    "Step 1/2 · Aim crosshair at a landmark on your map": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step 1/2 · Aim crosshair at a landmark on your map"
+          }
+        }
+      }
+    },
+    "Step 2/2 · Aim at the same spot on the modern map": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step 2/2 · Aim at the same spot on the modern map"
+          }
+        }
+      }
+    },
+    "Switch to Grid View": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switch to Grid View"
+          }
+        }
+      }
+    },
+    "Switch to List View": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switch to List View"
+          }
+        }
+      }
+    },
+    "Tap the search button on the map to jump directly to modern streets, districts, and landmarks.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the search button on the map to jump directly to modern streets, districts, and landmarks."
+          }
+        }
+      }
+    },
+    "Toggle overlay ghost": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toggle overlay ghost"
+          }
+        }
+      }
+    },
+    "Translucent": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translucent"
+          }
+        }
+      }
+    },
+    "Undo Pin": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo Pin"
+          }
+        }
+      }
+    },
+    "Use the + button in Map Collection to import historical scans from your Photos library or Files and PDF documents.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use the + button in Map Collection to import historical scans from your Photos library or Files and PDF documents."
+          }
+        }
+      }
+    },
+    "Version %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@"
+          }
+        }
+      }
+    },
+    "View %@ map sheet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View %@ map sheet"
+          }
+        }
+      }
+    },
+    "View Map Sheet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View Map Sheet"
+          }
+        }
+      }
+    },
+    "View archive source for %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View archive source for %@"
+          }
+        }
+      }
+    },
+    "Virtual Shanghai · 1946 Detailed Street Map of Shanghai": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Virtual Shanghai · 1946 Detailed Street Map of Shanghai"
+          }
+        }
+      }
+    },
+    "Year (Optional)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Year (Optional)"
+          }
+        }
+      }
+    },
+    "You currently have %lld pins. Adding at least %lld pins is recommended for full alignment accuracy.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You currently have %1$lld pins. Adding at least %2$lld pins is recommended for full alignment accuracy."
+          }
+        }
+      }
+    },
+    "You currently have 1 pin. At least %lld pins are recommended so Mapfolio can align scale, rotation, and stretch accurately.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You currently have 1 pin. At least %lld pins are recommended so Mapfolio can align scale, rotation, and stretch accurately."
+          }
+        }
+      }
+    },
+    "Your current placement and alignment pins have not been saved.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your current placement and alignment pins have not been saved."
+          }
+        }
+      }
+    },
+    "Your map collection is empty. Restore the built-in historical maps to overlay and compare historical streets against the modern basemap.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your map collection is empty. Restore the built-in historical maps to overlay and compare historical streets against the modern basemap."
+          }
+        }
+      }
+    },
+    "“%@” and its local tiles will be permanently removed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” and its local tiles will be permanently removed."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -471,6 +471,149 @@ enum ImportedMapImageUtilities {
         return UIImage(cgImage: rotated, scale: 1.0, orientation: .up)
     }
 
+    /// Crop an image using a normalized rectangle in `[0, 1] x [0, 1]` (origin top-left).
+    static func cropped(_ image: UIImage, normalizedRect: CGRect) -> UIImage {
+        let upright: UIImage
+        if image.imageOrientation == .up, image.scale == 1.0, image.cgImage != nil {
+            upright = image
+        } else {
+            upright = redrawUpright(image)
+        }
+        guard let cgImage = upright.cgImage, cgImage.width > 0, cgImage.height > 0 else {
+            return upright
+        }
+
+        let minSide: CGFloat = 0.05
+        let standardized = normalizedRect.standardized
+        let clampedMinX = max(0, min(1, standardized.minX))
+        let clampedMinY = max(0, min(1, standardized.minY))
+        let clampedMaxX = max(0, min(1, standardized.maxX))
+        let clampedMaxY = max(0, min(1, standardized.maxY))
+
+        var originX = clampedMinX
+        var originY = clampedMinY
+        var width = max(minSide, clampedMaxX - clampedMinX)
+        var height = max(minSide, clampedMaxY - clampedMinY)
+
+        if originX + width > 1 {
+            originX = max(0, 1 - width)
+        }
+        if originY + height > 1 {
+            originY = max(0, 1 - height)
+        }
+        width = min(width, 1 - originX)
+        height = min(height, 1 - originY)
+
+        let imgW = CGFloat(cgImage.width)
+        let imgH = CGFloat(cgImage.height)
+        let pxX = max(0, min(cgImage.width - 1, Int((originX * imgW).rounded(.down))))
+        let pxY = max(0, min(cgImage.height - 1, Int((originY * imgH).rounded(.down))))
+        let pxRight = max(pxX + 1, min(cgImage.width, Int(((originX + width) * imgW).rounded(.up))))
+        let pxBottom = max(pxY + 1, min(cgImage.height, Int(((originY + height) * imgH).rounded(.up))))
+
+        let pixelRect = CGRect(
+            x: pxX,
+            y: pxY,
+            width: max(1, pxRight - pxX),
+            height: max(1, pxBottom - pxY)
+        )
+        guard let croppedCG = cgImage.cropping(to: pixelRect) else {
+            return upright
+        }
+        return UIImage(cgImage: croppedCG, scale: 1.0, orientation: .up)
+    }
+
+    /// Render page 1 of a PDF document onto an opaque white background, honoring cropBox and page rotation.
+    static func renderPDF(from data: Data, maxDimension: CGFloat = maxStoredDimension) -> UIImage? {
+        guard let provider = CGDataProvider(data: data as CFData),
+              let document = CGPDFDocument(provider),
+              let page = document.page(at: 1) else {
+            return nil
+        }
+
+        let rawCropBox = page.getBoxRect(.cropBox)
+        let useMediaBox = rawCropBox.isEmpty || rawCropBox.width <= 0 || rawCropBox.height <= 0
+        let pageRect = useMediaBox ? page.getBoxRect(.mediaBox) : rawCropBox
+        guard pageRect.width > 0, pageRect.height > 0 else {
+            return nil
+        }
+
+        let normalizedRotation = ((Int(page.rotationAngle) % 360) + 360) % 360
+        let isQuarterTurn = normalizedRotation == 90 || normalizedRotation == 270
+        let displayWidth = isQuarterTurn ? pageRect.height : pageRect.width
+        let displayHeight = isQuarterTurn ? pageRect.width : pageRect.height
+        let pageLongEdge = max(displayWidth, displayHeight)
+        guard pageLongEdge > 0 else { return nil }
+
+        let targetLongEdge = min(maxDimension, max(2048, pageLongEdge * 3))
+        let scale = targetLongEdge / pageLongEdge
+        let outputSize = CGSize(
+            width: max(1, (displayWidth * scale).rounded()),
+            height: max(1, (displayHeight * scale).rounded())
+        )
+
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1.0
+        format.opaque = true
+        let renderer = UIGraphicsImageRenderer(size: outputSize, format: format)
+        return renderer.image { ctx in
+            let cg = ctx.cgContext
+            UIColor.white.setFill()
+            cg.fill(CGRect(origin: .zero, size: outputSize))
+
+            // Switch from UIKit top-down coordinates to PDF bottom-up coordinates,
+            // then scale to match the 1:1 rotated page box so getDrawingTransform never hits its 1x upscale cap.
+            cg.translateBy(x: 0, y: outputSize.height)
+            cg.scaleBy(x: 1, y: -1)
+            cg.scaleBy(x: outputSize.width / displayWidth, y: outputSize.height / displayHeight)
+
+            let box: CGPDFBox = useMediaBox ? .mediaBox : .cropBox
+            let drawingTransform = page.getDrawingTransform(
+                box,
+                rect: CGRect(x: 0, y: 0, width: displayWidth, height: displayHeight),
+                rotate: 0,
+                preserveAspectRatio: true
+            )
+            cg.concatenate(drawingTransform)
+            cg.clip(to: pageRect)
+            cg.interpolationQuality = .high
+            cg.drawPDFPage(page)
+        }
+    }
+
+    /// Load an imported image or single-page PDF from a local file URL, returning upright image and optional EXIF GPS coordinate.
+    static func loadImportedImage(
+        from url: URL,
+        maxDimension: CGFloat = maxStoredDimension
+    ) -> (image: UIImage, exifCoordinate: CLLocationCoordinate2D?)? {
+        let accessed = url.startAccessingSecurityScopedResource()
+        defer {
+            if accessed {
+                url.stopAccessingSecurityScopedResource()
+            }
+        }
+        guard let data = try? Data(contentsOf: url) else {
+            return nil
+        }
+
+        let pdfMagic: [UInt8] = [0x25, 0x50, 0x44, 0x46] // "%PDF"
+        let isPDF = url.pathExtension.lowercased() == "pdf"
+            || (data.count >= 4 && data.prefix(4).elementsEqual(pdfMagic))
+
+        if isPDF {
+            guard let rendered = renderPDF(from: data, maxDimension: maxDimension) else {
+                return nil
+            }
+            return (image: rendered, exifCoordinate: nil)
+        }
+
+        guard let image = normalizedUprightImage(from: data, maxDimension: maxDimension) else {
+            return nil
+        }
+        let coord = extractGPSCoordinate(from: data)
+        return (image: image, exifCoordinate: coord)
+    }
+
     /// Generate a crisp synthetic vintage-style map image for UI testing without relying on system photo library.
     static func makeSampleTestMapImage() -> UIImage {
         let size = CGSize(width: 960, height: 720)

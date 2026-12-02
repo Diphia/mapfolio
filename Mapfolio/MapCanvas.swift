@@ -1,3 +1,4 @@
+import CoreGraphics
 import CoreLocation
 import MapKit
 import SwiftUI
@@ -53,6 +54,16 @@ struct MapFocusRequest: Equatable {
     }
 }
 
+struct MapCoordinateFocusRequest: Equatable {
+    var nonce: Int = 0
+    var coordinate: CLLocationCoordinate2D
+    var spanMeters: CLLocationDistance = 2_000
+
+    static func == (lhs: MapCoordinateFocusRequest, rhs: MapCoordinateFocusRequest) -> Bool {
+        lhs.nonce == rhs.nonce
+    }
+}
+
 final class HistoryMapView: MKMapView {
     var defaultFocusBounds: MKMapRect = ShanghaiLayer.bounds
     private var hasInitialCamera = false
@@ -74,6 +85,16 @@ final class HistoryMapView: MKMapView {
             right: max(20, insets.right + 16)
         )
         setVisibleMapRect(mapRect, edgePadding: padding, animated: animated)
+    }
+
+    func focus(on coordinate: CLLocationCoordinate2D, spanMeters: CLLocationDistance, animated: Bool) {
+        setUserTrackingMode(.none, animated: false)
+        let region = MKCoordinateRegion(
+            center: coordinate,
+            latitudinalMeters: spanMeters,
+            longitudinalMeters: spanMeters
+        )
+        setRegion(region, animated: animated)
     }
 }
 
@@ -220,11 +241,16 @@ struct MapCanvas: UIViewControllerRepresentable {
     var showLocation: Bool
     var recenter: Int
     var focusRequest: MapFocusRequest
+    var coordinateFocusRequest: MapCoordinateFocusRequest? = nil
     var isPeekEnabled: Bool = true
     var onPeekPressChanged: ((Bool) -> Void)? = nil
+    var onVisibleCenterChanged: ((CLLocationCoordinate2D) -> Void)? = nil
 
     func makeCoordinator() -> Coordinator {
-        Coordinator(initialFocusNonce: focusRequest.nonce)
+        Coordinator(
+            initialFocusNonce: focusRequest.nonce,
+            initialCoordinateFocusNonce: coordinateFocusRequest?.nonce ?? 0
+        )
     }
 
     private static let structuralPointOfInterestFilter: MKPointOfInterestFilter = {
@@ -271,6 +297,7 @@ struct MapCanvas: UIViewControllerRepresentable {
         map.showsCompass = false
         controller.isPeekEnabled = isPeekEnabled
         controller.onPeekPressChanged = onPeekPressChanged
+        context.coordinator.onVisibleCenterChanged = onVisibleCenterChanged
         controller.applyDesiredSafeAreaInsets(uiEdgeInsets(from: safeAreaInsets))
         context.coordinator.syncOverlays(on: map, layers: layers, hideOverlays: hideOverlays)
         return controller
@@ -282,6 +309,7 @@ struct MapCanvas: UIViewControllerRepresentable {
         map.defaultFocusBounds = defaultBounds
         controller.isPeekEnabled = isPeekEnabled
         controller.onPeekPressChanged = onPeekPressChanged
+        coordinator.onVisibleCenterChanged = onVisibleCenterChanged
         controller.applyDesiredSafeAreaInsets(uiEdgeInsets(from: safeAreaInsets))
         coordinator.syncOverlays(on: map, layers: layers, hideOverlays: hideOverlays)
 
@@ -292,6 +320,16 @@ struct MapCanvas: UIViewControllerRepresentable {
         if coordinator.lastFocusNonce != focusRequest.nonce {
             coordinator.lastFocusNonce = focusRequest.nonce
             map.focus(on: focusRequest.bounds, animated: !reduceMotion)
+        }
+
+        if let coordinateRequest = coordinateFocusRequest,
+           coordinator.lastCoordinateFocusNonce != coordinateRequest.nonce {
+            coordinator.lastCoordinateFocusNonce = coordinateRequest.nonce
+            map.focus(
+                on: coordinateRequest.coordinate,
+                spanMeters: coordinateRequest.spanMeters,
+                animated: !reduceMotion
+            )
         }
 
         if coordinator.recenter != recenter {
@@ -312,23 +350,34 @@ struct MapCanvas: UIViewControllerRepresentable {
     final class Coordinator: NSObject, MKMapViewDelegate {
         private struct ActiveOverlayEntry {
             let url: URL
-            let overlay: ShanghaiTileOverlay
+            let bounds: MKMapRect
+            let offsetMapPoints: CGPoint
+            let overlay: TileArchiveOverlay
+
+            func matches(_ layer: HistoricalMapLayerConfig) -> Bool {
+                url == layer.archiveURL &&
+                MKMapRectEqualToRect(bounds, layer.bounds) &&
+                offsetMapPoints == layer.offsetMapPoints
+            }
         }
 
         private var overlaysByID: [String: ActiveOverlayEntry] = [:]
         private var alphaByOverlay: [ObjectIdentifier: CGFloat] = [:]
         var recenter = 0
         var lastFocusNonce: Int
+        var lastCoordinateFocusNonce: Int
+        var onVisibleCenterChanged: ((CLLocationCoordinate2D) -> Void)?
 
-        init(initialFocusNonce: Int) {
+        init(initialFocusNonce: Int, initialCoordinateFocusNonce: Int) {
             self.lastFocusNonce = initialFocusNonce
+            self.lastCoordinateFocusNonce = initialCoordinateFocusNonce
         }
 
         func syncOverlays(on map: MKMapView, layers: [HistoricalMapLayerConfig], hideOverlays: Bool) {
             let desiredByID = Dictionary(uniqueKeysWithValues: layers.map { ($0.id, $0) })
 
             for (id, entry) in overlaysByID {
-                guard let target = desiredByID[id], target.archiveURL == entry.url else {
+                guard let target = desiredByID[id], entry.matches(target) else {
                     map.removeOverlay(entry.overlay)
                     alphaByOverlay.removeValue(forKey: ObjectIdentifier(entry.overlay))
                     overlaysByID.removeValue(forKey: id)
@@ -336,13 +385,22 @@ struct MapCanvas: UIViewControllerRepresentable {
                 }
             }
 
-            let orderedOverlays = layers.map { layer -> ShanghaiTileOverlay in
-                let overlay: ShanghaiTileOverlay
-                if let existing = overlaysByID[layer.id], existing.url == layer.archiveURL {
+            let orderedOverlays = layers.map { layer -> TileArchiveOverlay in
+                let overlay: TileArchiveOverlay
+                if let existing = overlaysByID[layer.id], existing.matches(layer) {
                     overlay = existing.overlay
                 } else {
-                    overlay = ShanghaiTileOverlay(archive: layer.archiveURL, bounds: layer.bounds)
-                    overlaysByID[layer.id] = ActiveOverlayEntry(url: layer.archiveURL, overlay: overlay)
+                    overlay = TileArchiveOverlay(
+                        archive: layer.archiveURL,
+                        bounds: layer.bounds,
+                        offsetMapPoints: layer.offsetMapPoints
+                    )
+                    overlaysByID[layer.id] = ActiveOverlayEntry(
+                        url: layer.archiveURL,
+                        bounds: layer.bounds,
+                        offsetMapPoints: layer.offsetMapPoints,
+                        overlay: overlay
+                    )
                 }
 
                 let targetAlpha = hideOverlays ? 0.0 : CGFloat(layer.opacity)
@@ -353,13 +411,25 @@ struct MapCanvas: UIViewControllerRepresentable {
                 return overlay
             }
 
-            let installed = map.overlays.compactMap { $0 as? ShanghaiTileOverlay }
+            let installed = map.overlays.compactMap { $0 as? TileArchiveOverlay }
             if !orderedOverlays.starts(with: installed, by: { $0 === $1 }) {
                 map.removeOverlays(installed)
                 map.addOverlays(orderedOverlays, level: .aboveLabels)
             } else {
                 map.addOverlays(Array(orderedOverlays.dropFirst(installed.count)), level: .aboveLabels)
             }
+        }
+
+        func mapViewDidChangeVisibleRegion(_ mapView: MKMapView) {
+            let center = mapView.centerCoordinate
+            guard CLLocationCoordinate2DIsValid(center) else { return }
+            onVisibleCenterChanged?(center)
+        }
+
+        func mapView(_ mapView: MKMapView, regionDidChangeAnimated animated: Bool) {
+            let center = mapView.centerCoordinate
+            guard CLLocationCoordinate2DIsValid(center) else { return }
+            onVisibleCenterChanged?(center)
         }
 
         func mapView(_ mapView: MKMapView, rendererFor overlay: any MKOverlay) -> MKOverlayRenderer {
